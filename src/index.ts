@@ -61,7 +61,15 @@ const wsServer = new WebSocketServer({
   path: "/graphql",
 });
 
-const serverCleanup = useServer({ schema }, wsServer);
+const serverCleanup = useServer(
+  {
+    schema,
+    context: (ctx, msg, args) => {
+      return authContext({ req: { headers: ctx.connectionParams } } as any);
+    },
+  },
+  wsServer
+);
 
 //New instance ApolloServer with (HTTP + WS)
 const server = new ApolloServer<MyContext>({

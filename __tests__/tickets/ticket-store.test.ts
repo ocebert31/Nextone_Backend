@@ -73,7 +73,7 @@ let server: ApolloServer;
 
 const schema = makeExecutableSchema({
   typeDefs: [constraintDirectiveTypeDefs, typeDefs],
-  resolvers: TicketResolver,
+  resolvers: {},
 });
 
 beforeAll(async () => {
