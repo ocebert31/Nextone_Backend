@@ -65,7 +65,7 @@ export const sendMail = async (
     });
 
     const mailOptions = {
-      from: "next.one.gr'@gmail.com",
+      from: "next.one.gr4@gmail.com",
       to: email,
       subject: mailPatterns[type].subject,
       html: `
